@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Material bruto da marca e ensaio fotográfico (1 GB+). Não versionar.
+/imagens

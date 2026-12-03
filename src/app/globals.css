@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens da marca ───────────────────────── */
+@theme {
+  /* Azul-marinho */
+  --color-navy-950: #071528;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #0e2a4f;
+  --color-navy-700: #18385f;
+  --color-navy-600: #2a4a72;
+
+  /* Claros */
+  --color-white: #ffffff;
+  --color-ivory: #f8f5ef;
+  --color-ivory-200: #f0ebe1;
+  --color-sand: #e4d9c6;
+
+  /* Dourado metalizado: base (linhas finas, ícones, bordas), brilho e sombra do metal */
+  --color-ouro: #d4af61;
+  --color-ouro-claro: #f3dfa2;
+  --color-ouro-escuro: #9c7631;
+
+  /* Texto */
+  --color-ink: #0b1f3a;
+  --color-ink-muted: #4a5a70;
+  --color-mist: #b9c4d3;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --tracking-label: 0.18em;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: var(--color-ouro-claro);
+    color: var(--color-navy-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ouro);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-navy-800);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ───────────────────────── Utilitários ───────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility heading-xl {
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  font-size: clamp(2.35rem, 1.4rem + 4.2vw, 4.6rem);
+}
+
+@utility heading-lg {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+}
+
+@utility heading-md {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+}
+
+/* Destaque caligráfico pontual, ecoando a assinatura "A" da marca */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.1em;
+  letter-spacing: -0.005em;
+}
+
+/* Filete dourado horizontal (some nas pontas). A largura vem de fora: w-12, w-10… */
+@utility filete-ouro {
+  display: block;
+  height: 1px;
+  background-image: var(--filete-ouro);
+}
+
+/* Texto em dourado metálico, para palavras e títulos em destaque. Sobre fundo claro, use
+   dentro de .fundo-claro (troca para o metal profundo, legível no branco). */
+@utility texto-ouro {
+  background-image: var(--ouro-metal-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Entrada da hero em CSS puro: roda antes da hidratação (melhor LCP). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.9s var(--ease-soft) both;
+}
+
+/* ───────────────────────── Hero azul: mobile e tablet (< 1024px) ─────────────────────────
+   A foto vira o fundo do topo (75svh) e termina num degradê que chega a #020d17. O fundo da
+   seção começa exatamente nessa cor até a base da foto e só depois abre o brilho azul da
+   marca: assim não há emenda entre a foto e o fundo. O texto entra logo depois da foto. */
+@media (width < 64rem) {
+  .hero-azul {
+    --hero-texto: 350ms;
+    background-color: #020d17;
+    background-image:
+      linear-gradient(to bottom, #020d17 0, #020d17 75svh, rgb(2 13 23 / 0) calc(75svh + 260px)),
+      radial-gradient(120% 55% at 80% 100%, #0a3a63 0%, #052a49 30%, #04233c 55%, #020d17 85%, #020d17 100%);
+  }
+  /* Foto aproximada para cortar o teto: o topo da cabeça fica logo abaixo do header. */
+  .hero-foto-mobile img {
+    transform: scale(1.3);
+    transform-origin: 50% 70%;
+  }
+
+  /* O texto sobe ~30svh sobre a parte azul da foto, mas nunca acima de 56px abaixo do queixo.
+     Foto 2:3 com cover, foco 50% 20% e zoom 1.3 (origem 50% 70%); rosto entre 29% e 49%:
+     - foto limitada pela altura (celular): queixo em ~32svh, então -30svh já basta;
+     - foto limitada pela largura (tablet): queixo em 0,5655vw + 3,75svh, daí o segundo termo. */
+  .hero-texto-mobile {
+    margin-top: max(-30svh, calc(56.55vw - 71.25svh + 56px));
+  }
+}
+
+/* Tela deitada (tablet ou celular girado): a foto fica muito mais larga que alta e, com o
+   foco em 20%, o rosto cairia na parte azul ou fora do corte. Aqui o foco sobe para 40%
+   (rosto centralizado no corte), sem o zoom, e o limite do texto acompanha: queixo em
+   0,135vw + 30svh. */
+@media (width < 64rem) and (orientation: landscape) {
+  .hero-foto-mobile img {
+    object-position: 50% 40%;
+    transform: none;
+  }
+  .hero-texto-mobile {
+    margin-top: max(-30svh, calc(13.5vw - 45svh + 56px));
+  }
+}
+
+@keyframes hero-foto-mobile {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.hero-foto-mobile {
+  animation: hero-foto-mobile 1.2s var(--ease-soft) both;
+}
+
+/* Granulação avulsa (mesma do .fundo-argento), para camadas que ficam por cima de fotos */
+.granulacao-argento {
+  background-image: var(--granulacao-argento);
+  background-size: 180px 180px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Galeria em marquee: loop contínuo em CSS (a lista é duplicada; -50% = uma volta) */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 75s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none;
+  }
+  .marquee-copia {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Dourado metalizado ─────────────────────────
+   --ouro-metal: gradiente do metal (botões e monograma).
+   --ouro-metal-texto: o mesmo metal com as pontas mais claras, para que nenhum trecho
+   de letra fique abaixo de 3:1 sobre o azul (AA para texto grande). */
+:root {
+  --ouro-metal: linear-gradient(135deg, #9c7631 0%, #d4af61 22%, #f6e3a8 45%, #e2c177 58%, #b8913f 78%, #8a6426 100%);
+  --ouro-metal-texto: linear-gradient(135deg, #c29b4c 0%, #d4af61 22%, #f6e3a8 45%, #e2c177 58%, #c9a251 78%, #b8913f 100%);
+  --filete-ouro: linear-gradient(90deg, transparent 0%, #d4af61 25%, #f3dfa2 50%, #d4af61 75%, transparent 100%);
+  /* Metal mais profundo para texto sobre fundo claro: o brilho fica em #b08a3c (3,2:1 no branco) */
+  --ouro-metal-sobre-claro: linear-gradient(135deg, #7a5a22 0%, #9c7631 30%, #b08a3c 50%, #9c7631 70%, #6e5020 100%);
+}
+
+/* Áreas claras que usam .texto-ouro (ex.: hero clara) trocam o gradiente pelo profundo */
+.fundo-claro {
+  --ouro-metal-texto: var(--ouro-metal-sobre-claro);
+}
+
+@layer components {
+  /* Botão dourado: o metal desliza no hover (brilho passando), sobe 2px; no clique, 0.98 */
+  .botao-ouro {
+    background-image: var(--ouro-metal);
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    color: #0b1f3a;
+    font-weight: 500;
+    box-shadow: 0 6px 24px rgb(212 175 97 / 0.25);
+    transition:
+      background-position 600ms var(--ease-soft),
+      transform 300ms var(--ease-soft),
+      box-shadow 300ms var(--ease-soft);
+  }
+  .botao-ouro:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgb(212 175 97 / 0.35);
+  }
+  .botao-ouro:active {
+    transform: scale(0.98);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .botao-ouro:hover,
+    .botao-ouro:active {
+      transform: none;
+    }
+  }
+}
+
+/* ───────────────────────── Fundo da marca ─────────────────────────
+   Degradê radial medido do mockup oficial + granulação estática (textura de papel).
+   Uso: class="fundo-argento" em qualquer seção escura. O ruído fica num ::after com
+   z-index -1 dentro de um contexto isolado: acima do degradê e abaixo de todo o conteúdo,
+   sem precisar mexer no posicionamento dos filhos. */
+:root {
+  --degrade-argento: radial-gradient(
+    120% 120% at 15% 10%,
+    #0a3a63 0%,
+    #052a49 30%,
+    #04233c 55%,
+    #020d17 85%,
+    #010a12 100%
+  );
+  --degrade-argento-escuro: radial-gradient(
+    120% 120% at 15% 10%,
+    #04233c 0%,
+    #031a2e 35%,
+    #020d17 75%,
+    #010a12 100%
+  );
+  --granulacao-argento: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .fundo-argento,
+  .fundo-argento-escuro {
+    position: relative;
+    isolation: isolate;
+    background-color: #04233c;
+    background-image: var(--degrade-argento);
+    color: var(--color-white);
+  }
+
+  .fundo-argento-escuro {
+    background-color: #020d17;
+    background-image: var(--degrade-argento-escuro);
+  }
+
+  .fundo-argento::after,
+  .fundo-argento-escuro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--granulacao-argento);
+    background-size: 180px 180px;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Só o degradê, para sobreposições (ex.: sobre a foto do CTA) */
+  .degrade-argento {
+    background-image: var(--degrade-argento);
+  }
+}
+
+/* Carrossel de avaliações: rolagem horizontal sem barra visível */
+.reviews-track {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.reviews-track::-webkit-scrollbar {
+  display: none;
+}
