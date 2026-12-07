@@ -28,7 +28,7 @@ export const galeria: FotoGaleria[] = [
   {
     original: "João - Marca Pessoal-25.JPEG",
     arquivo: "/imagens/galeria/02.jpg",
-    alt: "Dr. João Carlos Argento e integrantes da equipe sentados no sofá da recepção",
+    alt: "Dr. João Carlos Nascimento e integrantes da equipe sentados no sofá da recepção",
   },
   {
     original: "João _ Ensaio Corporativo-27.JPEG",
@@ -43,7 +43,7 @@ export const galeria: FotoGaleria[] = [
   {
     original: "João - Marca Pessoal-2.JPEG",
     arquivo: "/imagens/galeria/05.jpg",
-    alt: "Dr. João Carlos Argento sentado em sua sala, de jaleco azul-marinho",
+    alt: "Dr. João Carlos Nascimento sentado em sua sala, de jaleco azul-marinho",
   },
   {
     original: "João _ Ensaio Corporativo-22.JPEG",
@@ -53,12 +53,12 @@ export const galeria: FotoGaleria[] = [
   {
     original: "João - Marca Pessoal-28.JPEG",
     arquivo: "/imagens/galeria/07.jpg",
-    alt: "Dr. João Carlos Argento ao lado de um integrante da equipe na recepção",
+    alt: "Dr. João Carlos Nascimento ao lado de um integrante da equipe na recepção",
   },
   {
     original: "_MG_8788-Editar.JPEG",
     arquivo: "/imagens/galeria/08.jpg",
-    alt: "Dr. João Carlos Argento e equipe na recepção da clínica",
+    alt: "Dr. João Carlos Nascimento e equipe na recepção da clínica",
   },
   {
     original: "João _ Ensaio Corporativo-26.JPEG",
@@ -73,7 +73,7 @@ export const galeria: FotoGaleria[] = [
   {
     original: "João - Marca Pessoal-30.JPEG",
     arquivo: "/imagens/galeria/11.jpg",
-    alt: "Dr. João Carlos Argento e duas integrantes da equipe sorrindo, lado a lado",
+    alt: "Dr. João Carlos Nascimento e duas integrantes da equipe sorrindo, lado a lado",
   },
   {
     original: "João _ Ensaio Corporativo-12.JPEG",
@@ -83,12 +83,12 @@ export const galeria: FotoGaleria[] = [
   {
     original: "_MG_8781-Editar.JPEG",
     arquivo: "/imagens/galeria/13.jpg",
-    alt: "Dr. João Carlos Argento e equipe atrás do balcão da recepção",
+    alt: "Dr. João Carlos Nascimento e equipe atrás do balcão da recepção",
   },
   {
     original: "João - Marca Pessoal-27.JPEG",
     arquivo: "/imagens/galeria/14.jpg",
-    alt: "Dr. João Carlos Argento e integrantes da equipe em um momento descontraído no sofá da recepção",
+    alt: "Dr. João Carlos Nascimento e integrantes da equipe em um momento descontraído no sofá da recepção",
   },
   {
     original: "João _ Ensaio Corporativo-33.JPEG",

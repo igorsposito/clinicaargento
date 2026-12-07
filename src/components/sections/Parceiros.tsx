@@ -14,8 +14,8 @@ export function Parceiros() {
           <SectionHeading
             id="parceiros-title"
             surface="dark"
-            title="Especialistas parceiros"
-            intro="Além do Dr. João Carlos, a clínica recebe dentistas de outras especialidades, que atendem em datas específicas."
+            title="Dentistas parceiros"
+            intro="Além do Dr. João Carlos, a clínica recebe dentistas parceiros de outras áreas, que atendem em datas específicas."
           />
         </Reveal>
 

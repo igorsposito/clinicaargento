@@ -60,7 +60,7 @@ export function Doctor() {
           <Reveal>
             <span aria-hidden className="filete-ouro mb-7 w-14" />
             <h2 id="doutor-title" className="heading-lg text-balance">
-              Dr. João Carlos <span className="texto-ouro">Argento</span>
+              Dr. João Carlos <span className="texto-ouro">Nascimento</span>
             </h2>
             <p className="mt-3 text-lg text-ouro-claro">
               {site.doctor.role} · {site.doctor.title}
@@ -70,7 +70,7 @@ export function Doctor() {
           <Reveal delay={0.1}>
             <div className="mt-8 max-w-2xl space-y-5 text-pretty text-lg leading-relaxed text-mist">
               <p>
-                Formado em Odontologia em 2022, o Dr. João Carlos Argento concluiu em 2026 a
+                Formado em Odontologia em 2022, o Dr. João Carlos Nascimento concluiu em 2026 a
                 especialização em Implantodontia. Hoje atua como implantodontista e clínico geral,
                 acompanhando cada paciente da primeira avaliação ao planejamento de todas as etapas do
                 tratamento.

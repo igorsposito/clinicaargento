@@ -98,7 +98,7 @@ export function About() {
           <Reveal className="lg:col-span-7">
             <Media
               src={images.clinic.team}
-              alt="Dr. João Carlos Argento com integrantes da equipe na recepção da Clínica Argento"
+              alt="Dr. João Carlos Nascimento com integrantes da equipe na recepção da Clínica Argento"
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
               className="aspect-[6/5]"
             />

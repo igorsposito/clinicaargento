@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "dentista Morumbi",
       "dentista São Paulo",
       "Clínica Argento",
-      "Dr. João Carlos Argento",
+      "Dr. João Carlos Nascimento",
     ],
     alternates: { canonical: "/" },
     openGraph: {
