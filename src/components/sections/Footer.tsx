@@ -11,7 +11,13 @@ export function Footer() {
       <div className="container-page">
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-12 md:gap-12 md:pb-14">
           <div className="md:col-span-4">
-            <Logo className="h-20 text-white md:h-28" />
+            <a
+              href="#inicio"
+              aria-label={`${site.name}, voltar ao início`}
+              className="inline-block transition-opacity hover:opacity-85"
+            >
+              <Logo label={null} className="h-20 text-white md:h-28" />
+            </a>
             <p className="mt-5 max-w-xs leading-relaxed text-mist md:mt-6">{site.tagline}</p>
           </div>
 

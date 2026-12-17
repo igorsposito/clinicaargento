@@ -1,6 +1,7 @@
 # Clínica Argento — site institucional
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Vercel Analytics.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Vercel Analytics e Speed Insights.
+No ar em https://www.argentoclinica.com.br (o domínio sem www redireciona para o www).
 Projeto Ágave Lab.
 
 ## Rodar localmente
@@ -19,9 +20,21 @@ Requer Node 20.9+.
 1. Suba o projeto para um repositório Git (GitHub, GitLab ou Bitbucket).
    A pasta `/imagens` da raiz (material bruto, 1 GB+) já está no `.gitignore` e no `.vercelignore`.
 2. Na Vercel: **Add New → Project**, importe o repositório. O framework (Next.js) é detectado
-   automaticamente; não há variáveis de ambiente.
-3. Em **Settings → Domains**, conecte o domínio e atualize `url` em `src/config/site.ts`.
-4. Em **Analytics**, ative o Web Analytics (o `<Analytics />` já está no layout).
+   automaticamente.
+3. Em **Settings → Domains**, conecte o domínio e confira `url` em `src/config/site.ts`
+   (canonical, Open Graph, sitemap e JSON-LD saem dele).
+4. Em **Analytics** e **Speed Insights**, ative a coleta (os componentes já estão no layout,
+   em `src/components/analytics/Rastreamento.tsx`).
+
+### Variáveis de ambiente (todas opcionais)
+
+| Variável | Para quê |
+|---|---|
+| `NEXT_PUBLIC_GA_ID` | ID do Google Analytics 4 (`G-XXXXXXX`). Sem ela, o GA4 não é carregado. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Código da meta tag do Google Search Console (se não verificar pelo DNS). |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Código `msvalidate.01` do Bing Webmaster Tools. |
+
+Depois de criar ou mudar uma variável, faça um novo deploy.
 
 Pela CLI: `npm i -g vercel && vercel --prod`.
 
@@ -35,7 +48,13 @@ Pela CLI: `npm i -g vercel && vercel --prod`.
 | Avaliações do Google (textos, nota, links) | `src/config/avaliacoes.ts` |
 | Cores e fontes (tokens) | `src/app/globals.css` → `@theme` · fontes em `src/app/layout.tsx` |
 | Seções | `src/components/sections/` (uma por arquivo) |
-| SEO e Open Graph | `src/app/layout.tsx` · JSON-LD em `src/components/JsonLd.tsx` |
+| Title e description de busca | `src/config/site.ts` → `seo` |
+| Metadata, Open Graph e Twitter | `src/app/layout.tsx` · JSON-LD em `src/components/JsonLd.tsx` |
+| Perguntas frequentes (seção e schema FAQPage) | `src/config/faq.ts` |
+| Sitemap, robots, manifest, 404 | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts`, `not-found.tsx` |
+| Eventos de conversão (cliques em WhatsApp, Instagram, mapa) | `src/components/analytics/Rastreamento.tsx` |
+
+Mapa de keywords, relatório do SEO e checklist off-page: [docs/SEO.md](docs/SEO.md).
 
 ## Imagens
 

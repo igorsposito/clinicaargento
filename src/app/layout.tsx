@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { images, site } from "@/config/site";
 import { Providers } from "@/components/ui/Providers";
 import { BrandSprite } from "@/components/brand/BrandSprite";
+import { Rastreamento } from "@/components/analytics/Rastreamento";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -22,27 +22,43 @@ const cormorant = Cormorant_Garamond({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const ogImage = images.og;
-  const title = `${site.name} | Implantes e Lentes em Porcelana em São Paulo`;
+  const { title, description } = site.seo;
+  const ogImage = {
+    url: images.og,
+    width: 1200,
+    height: 630,
+    alt: `${site.doctor.name} na recepção da Clínica Argento, diante do monograma da marca`,
+    type: "image/jpeg",
+  };
+
+  // Verificações opcionais (variáveis de ambiente na Vercel). O ideal é verificar o Search Console
+  // pelo DNS (domínio inteiro); a meta tag é a alternativa.
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${site.name}` },
-    description: site.description,
+    description,
     applicationName: site.name,
-    authors: [{ name: site.doctor.name }],
+    authors: [{ name: site.doctor.name, url: site.social.doctor.url }],
+    creator: site.credit.name,
+    publisher: site.name,
+    category: "health",
     keywords: [
-      "implante dentário",
+      "dentista Vila Andrade",
+      "dentista zona sul São Paulo",
+      "dentista Morumbi",
+      "implante dentário São Paulo",
+      "implantes dentários Vila Andrade",
       "lentes em porcelana",
       "lentes de contato dental",
+      "facetas de porcelana",
       "reabilitação oral",
       "clareamento dental",
       "bruxismo",
-      "dentista Vila Andrade",
-      "dentista Morumbi",
-      "dentista São Paulo",
       "Clínica Argento",
-      "Dr. João Carlos Nascimento",
+      site.doctor.name,
     ],
     alternates: { canonical: "/" },
     openGraph: {
@@ -51,16 +67,37 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
       siteName: site.name,
       title,
-      description: site.description,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: site.fullName }],
+      description,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: site.description,
+      description,
       images: [ogImage],
     },
-    robots: { index: true, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    verification: {
+      ...(google ? { google } : {}),
+      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+    },
+    other: {
+      // SEO local (lido por buscadores regionais e alguns agregadores)
+      "geo.region": "BR-SP",
+      "geo.placename": `${site.address.neighborhood}, ${site.address.city}`,
+      "geo.position": `${site.geo.latitude};${site.geo.longitude}`,
+      ICBM: `${site.geo.latitude}, ${site.geo.longitude}`,
+    },
     formatDetection: { telephone: false },
   };
 }
@@ -77,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <BrandSprite />
         <Providers>{children}</Providers>
-        <Analytics />
+        <Rastreamento />
       </body>
     </html>
   );

@@ -138,14 +138,11 @@ export function AvaliacoesCarrossel({ items }: { items: Avaliacao[] }) {
         )}
       >
         {items.map((a, i) => (
-          <li
-            key={a.nome}
-            role="group"
-            aria-roledescription="avaliação"
-            aria-label={`${i + 1} de ${items.length}`}
-            className="w-[66%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]"
-          >
-            <ReviewCard avaliacao={a} />
+          <li key={a.nome} className="w-[66%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+            {/* O papel "group" fica num div interno: no <li> ele quebraria a semântica da lista */}
+            <div role="group" aria-roledescription="avaliação" aria-label={`${i + 1} de ${items.length}`} className="h-full">
+              <ReviewCard avaliacao={a} />
+            </div>
           </li>
         ))}
       </ul>

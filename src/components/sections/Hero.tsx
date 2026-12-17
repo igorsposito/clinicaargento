@@ -49,7 +49,7 @@ export function Hero() {
               src={images.hero}
               alt={fotoAlt}
               sizes="(min-width: 1024px) 16px, 130vw"
-              preload
+              prioridade
               tone="dark"
               imageClassName="object-[center_20%]"
             />
@@ -100,8 +100,8 @@ export function Hero() {
                 azul ? "text-white/75" : "text-ink-muted",
               )}
             >
-              Na Clínica Argento, o tratamento começa por uma avaliação atenta e segue um planejamento
-              individual, conduzido pelo {site.doctor.name}.
+              Na Clínica Argento, na Vila Andrade, zona sul de São Paulo, o tratamento começa por uma
+              avaliação atenta e segue um planejamento individual, conduzido pelo {site.doctor.name}.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export function Hero() {
                     ? "(min-width: 1280px) 576px, (min-width: 1024px) 45vw, 16px"
                     : "(min-width: 1280px) 576px, (min-width: 1024px) 45vw, (min-width: 640px) 576px, 100vw"
                 }
-                preload
+                prioridade
                 tone={azul ? "dark" : "light"}
                 imageClassName="object-[30%_30%]"
               />

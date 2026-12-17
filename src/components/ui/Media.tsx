@@ -10,6 +10,11 @@ type Props = {
   sizes: string;
   /** Pré-carrega a imagem (use só na imagem principal acima da dobra). */
   preload?: boolean;
+  /**
+   * Imagem candidata a LCP que muda conforme a tela (ex.: foto da hero no mobile e no desktop):
+   * carrega sem lazy e com fetchPriority="high", como recomenda a doc do next/image.
+   */
+  prioridade?: boolean;
   tone?: "light" | "dark";
   /** Classes do contêiner. Defina a proporção aqui (ex.: aspect-[4/5]). */
   className?: string;
@@ -28,6 +33,7 @@ export function Media({
   alt,
   sizes,
   preload,
+  prioridade,
   tone = "light",
   className,
   imageClassName,
@@ -43,7 +49,9 @@ export function Media({
       alt={alt}
       fill
       sizes={sizes}
-      preload={preload}
+      preload={prioridade ? undefined : preload}
+      loading={prioridade ? "eager" : undefined}
+      fetchPriority={prioridade ? "high" : undefined}
       className={cn("object-cover", imageClassName)}
     />
   ) : (

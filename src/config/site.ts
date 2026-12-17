@@ -38,8 +38,18 @@ export const site = {
   description:
     "Clínica odontológica em São Paulo, na Vila Andrade, dedicada a implantes dentários e lentes em porcelana. Responsável técnico: Dr. João Carlos Nascimento – CROSP 155.686.",
 
-  // [PLACEHOLDER] domínio definitivo. Usado em SEO, Open Graph, sitemap e JSON-LD.
-  url: "https://www.clinicaargento.com.br",
+  /** Domínio oficial (o domínio sem www redireciona para cá). Usado em SEO, Open Graph, sitemap e JSON-LD. */
+  url: "https://www.argentoclinica.com.br",
+
+  /** Textos de busca: title até 60 caracteres e description até 155 (o Google corta o resto). */
+  seo: {
+    title: "Clínica Argento | Implantes e Lentes em Porcelana em SP",
+    description:
+      "Dentista na Vila Andrade, em São Paulo: implantes dentários, lentes em porcelana, reabilitação oral e clareamento. Agende sua avaliação.",
+  },
+
+  /** Coordenadas do nº 6195 da Av. Giovanni Gronchi (OpenStreetMap). Usadas no JSON-LD. */
+  geo: { latitude: -23.63389, longitude: -46.73687 },
 
   doctor: {
     name: "Dr. João Carlos Nascimento",
