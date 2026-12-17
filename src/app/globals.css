@@ -213,9 +213,11 @@
 }
 
 /* ───────────────────────── Tela de carregamento ─────────────────────────
-   Linha do tempo (s): 0,1–1,5 a luz percorre o contorno · 0,95–1,55 entra o metal ·
-   1,75–2,2 a tela se dissolve. O contorno de cada traço tem dois lados paralelos, então a
-   letra já parece inteira na metade do percurso: por isso o metal entra antes da luz terminar. A hero espera a tela sair (--hero-texto abaixo). */
+   Linha do tempo (s): 0,1–1,5 a luz percorre o contorno do monograma · 0,95–1,55 entra o
+   metal · 1,4–2,3 o nome é revelado da esquerda para a direita, com uma faixa de luz na
+   borda · 2,7–3,15 a tela se dissolve. O contorno de cada traço tem dois lados paralelos, então
+   a letra já parece inteira na metade do percurso: por isso o metal entra antes da luz
+   terminar. A hero espera a tela sair (--hero-texto abaixo). */
 .carregamento {
   position: fixed;
   inset: 0;
@@ -223,13 +225,13 @@
   display: grid;
   place-items: center;
   background: radial-gradient(120% 90% at 50% 42%, #0a3a63 0%, #052a49 32%, #04233c 58%, #020d17 100%);
-  animation: carregamento-sai 0.45s var(--ease-soft) 1.75s forwards;
+  animation: carregamento-sai 0.45s var(--ease-soft) 2.7s forwards;
 }
-.carregamento-monograma {
-  width: clamp(150px, 20vw, 250px);
+.carregamento-logo {
+  width: clamp(210px, 22vw, 270px);
   height: auto;
   overflow: visible;
-  animation: carregamento-monograma-sai 0.45s var(--ease-soft) 1.75s forwards;
+  animation: carregamento-logo-sai 0.45s var(--ease-soft) 2.7s forwards;
 }
 .carregamento-traco,
 .carregamento-luz {
@@ -301,7 +303,36 @@
     visibility: hidden;
   }
 }
-@keyframes carregamento-monograma-sai {
+/* Nome: a máscara anda para a direita revelando as letras, e a faixa de luz acompanha a borda */
+.carregamento-revela,
+.carregamento-faixa {
+  animation: carregamento-varre 0.9s cubic-bezier(0.45, 0, 0.3, 1) 1.4s both;
+}
+.carregamento-faixa {
+  opacity: 0;
+  animation:
+    carregamento-varre 0.9s cubic-bezier(0.45, 0, 0.3, 1) 1.4s both,
+    carregamento-faixa-brilho 0.9s linear 1.4s both;
+}
+@keyframes carregamento-varre {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(1300px);
+  }
+}
+@keyframes carregamento-faixa-brilho {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+}
+@keyframes carregamento-logo-sai {
   to {
     transform: scale(1.06);
   }
@@ -309,17 +340,17 @@
 
 /* A entrada da hero começa quando a tela de carregamento se dissolve */
 html:has(.carregamento) .hero-azul {
-  --hero-texto: 1850ms;
+  --hero-texto: 2800ms;
 }
 html:has(.carregamento) .hero-entra-depois {
-  animation-delay: 1950ms !important;
+  animation-delay: 2900ms !important;
 }
 @media (width < 64rem) {
   html:has(.carregamento) .hero-azul {
-    --hero-texto: 2000ms;
+    --hero-texto: 2950ms;
   }
   html:has(.carregamento) .hero-foto-mobile {
-    animation-delay: 1.75s;
+    animation-delay: 2.7s;
   }
 }
 
