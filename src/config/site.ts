@@ -156,5 +156,5 @@ export const images = {
   cta: {
     background: "/imagens/cta/recepcao-entrada.jpg",
   },
-  og: "/imagens/og/og-image.jpg",
+  og: "/imagens/og/og-hero.jpg",
 } as const;

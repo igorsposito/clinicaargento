@@ -73,7 +73,7 @@ export function JsonLd() {
       url: abs(images.og),
       width: 1200,
       height: 630,
-      caption: site.fullName,
+      caption: "Página inicial da Clínica Argento: implantes e lentes em porcelana, planejados em cada detalhe",
     },
     {
       "@type": "Dentist",

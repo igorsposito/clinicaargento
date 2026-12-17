@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     url: images.og,
     width: 1200,
     height: 630,
-    alt: `${site.doctor.name} na recepção da Clínica Argento, diante do monograma da marca`,
+    alt: `Clínica Argento: implantes e lentes em porcelana, planejados em cada detalhe. Foto do ${site.doctor.name} no consultório`,
     type: "image/jpeg",
   };
 

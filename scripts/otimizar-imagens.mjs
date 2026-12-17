@@ -3,7 +3,8 @@
  *
  * - Máx. 2000 px no lado maior, JPEG qualidade 82, progressivo (mozjpeg)
  * - Respeita a orientação EXIF e remove metadados (GPS, câmera etc.)
- * - Imagem de compartilhamento (og-image.jpg) recortada em 1200 × 630
+ * - A imagem de compartilhamento (public/imagens/og/og-hero.jpg) NÃO sai daqui: é um print
+ *   da hero do site em 1200 × 630, feito à parte. Este script não a sobrescreve.
  *
  * Uso: npm run imagens
  * Origem padrão: ./imagens/Ensaio de fotos_  (ou defina ORIGEM=/caminho/para/os/originais)
@@ -55,13 +56,6 @@ const mapa = [
   ["João _ Ensaio Corporativo-7.JPEG", "tratamentos/clareamento.jpg"],
   ["João _ Ensaio Corporativo-43.JPEG", "localizacao/entrada.jpg"],
   ["João _ Ensaio Corporativo-40.JPEG", "cta/recepcao-entrada.jpg"],
-  [
-    "_MG_8839-Editar.JPEG",
-    "og/og-image.jpg",
-    // Recorte 1200 × 630 centralizado no doutor.
-    // focoX/focoY: centro do recorte em fração da largura/altura da foto (0–1).
-    { og: { width: 1200, height: 630, focoX: 0.5, focoY: 0.36 } },
-  ],
   // Galeria em marquee: lista em src/config/galeria.ts
   ...galeria.map((f) => [f.original, f.arquivo.replace("/imagens/", "")]),
 ];
