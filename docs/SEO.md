@@ -78,23 +78,20 @@ não entra em título nem em keyword enquanto a especialidade não estiver regis
 
 ## Lighthouse
 
-Medido localmente, mesma máquina e mesma build de produção, antes e depois.
+Medido no domínio real (www.argentoclinica.com.br), antes e depois do deploy, no mesmo dia.
 
 | | Desempenho | Acessibilidade | Boas práticas | SEO |
 |---|---|---|---|---|
-| Celular, antes | 85–87 | 96 | 96* | 100 |
-| Celular, depois | 84–85 | **100** | 96* | 100 |
-| Desktop, antes | 99 | 96 | 96* | 100 |
-| Desktop, depois | 99 | **100** | 96* | 100 |
+| Celular, antes | 88 | 96 | 100 | 100 |
+| Celular, depois | **89–90** | **100** | 100 | 100 |
+| Desktop, antes | 100 | 96 | 100 | 100 |
+| Desktop, depois | 100 | **100** | 100 | 100 |
 
-\* Localmente os scripts da Vercel (`/_vercel/...`) dão 404 e geram erro no console. No domínio
-real eles existem: o site no ar marcou 100 em Boas práticas.
-
-- LCP real observado no celular: de 1,5 s para **0,57 s**. CLS: 0.
-- O LCP simulado do Lighthouse no celular continua em cerca de 4,5 s. O motivo é o custo de
-  executar o JavaScript (principalmente o Framer Motion, usado em 8 componentes), que o
-  Lighthouse soma ao LCP na simulação de celular lento. Para passar de 90 no celular, o próximo
-  passo é trocar as animações do Framer Motion por CSS + IntersectionObserver, com o mesmo
+- LCP real observado no celular: de 1,04 s para **0,75–0,81 s**. CLS: 0.
+- LCP simulado do Lighthouse no celular: de 3,9 s para 3,6–3,7 s. A meta de 2,5 s ainda não é
+  atingida porque, na simulação de celular lento, o Lighthouse soma ao LCP o custo de executar o
+  JavaScript, principalmente o Framer Motion, usado em 8 componentes. O próximo passo para
+  passar de 90 com folga é trocar essas animações por CSS + IntersectionObserver, com o mesmo
   visual.
 
 ## Checklist off-page (cliente)
