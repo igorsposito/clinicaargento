@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { Logo } from "@/components/brand/Logo";
 import { JsonLd } from "@/components/JsonLd";
+import { Carregamento } from "@/components/brand/Carregamento";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <JsonLd />
+      <Carregamento />
       <Header
         overDark={site.heroTema === "azul"}
         logo={<Logo layout="horizontal" label={null} className="h-11 lg:h-[3.25rem]" />}

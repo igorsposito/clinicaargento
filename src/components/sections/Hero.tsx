@@ -169,7 +169,7 @@ export function Hero() {
         </div>
 
         <div
-          className={cn("animate-rise relative lg:col-span-6", azul && "hidden lg:block")}
+          className={cn("animate-rise relative lg:col-span-6", azul && "hero-entra-depois hidden lg:block")}
           style={{ animationDelay: "100ms" }}
         >
           <div className="relative mx-auto max-w-xl lg:ml-auto lg:mr-0">

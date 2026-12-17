@@ -212,6 +212,132 @@
   animation: hero-foto-mobile 1.2s var(--ease-soft) both;
 }
 
+/* ───────────────────────── Tela de carregamento ─────────────────────────
+   Linha do tempo (s): 0,1–1,5 a luz percorre o contorno · 0,95–1,55 entra o metal ·
+   1,75–2,2 a tela se dissolve. O contorno de cada traço tem dois lados paralelos, então a
+   letra já parece inteira na metade do percurso: por isso o metal entra antes da luz terminar. A hero espera a tela sair (--hero-texto abaixo). */
+.carregamento {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 42%, #0a3a63 0%, #052a49 32%, #04233c 58%, #020d17 100%);
+  animation: carregamento-sai 0.45s var(--ease-soft) 1.75s forwards;
+}
+.carregamento-monograma {
+  width: clamp(150px, 20vw, 250px);
+  height: auto;
+  overflow: visible;
+  animation: carregamento-monograma-sai 0.45s var(--ease-soft) 1.75s forwards;
+}
+.carregamento-traco,
+.carregamento-luz {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.carregamento-traco {
+  stroke: #e9cf86;
+  stroke-width: 1.3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgb(243 223 162 / 0.65));
+  animation:
+    carregamento-traco 1.4s cubic-bezier(0.37, 0, 0.63, 1) 0.1s forwards,
+    carregamento-apaga 0.45s ease 1.2s forwards;
+}
+/* Segmento curto e claro que anda junto com a ponta do rastro: o "ponto de luz" */
+.carregamento-luz {
+  stroke: #fffaf0;
+  stroke-width: 2.6;
+  stroke-dasharray: 0.03 0.97;
+  stroke-dashoffset: 0.03;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #fff6dc) drop-shadow(0 0 10px rgb(243 223 162 / 0.9));
+  animation:
+    carregamento-luz 1.4s cubic-bezier(0.37, 0, 0.63, 1) 0.1s forwards,
+    carregamento-luz-brilho 1.4s linear 0.1s forwards;
+}
+.carregamento-preenchimento {
+  fill: url(#argento-ouro-metal);
+  opacity: 0;
+  animation: carregamento-preenche 0.6s ease-out 0.95s forwards;
+}
+
+@keyframes carregamento-traco {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes carregamento-luz {
+  to {
+    stroke-dashoffset: -0.97;
+  }
+}
+@keyframes carregamento-luz-brilho {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  88% {
+    opacity: 1;
+  }
+}
+@keyframes carregamento-apaga {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes carregamento-preenche {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes carregamento-sai {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes carregamento-monograma-sai {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* A entrada da hero começa quando a tela de carregamento se dissolve */
+html:has(.carregamento) .hero-azul {
+  --hero-texto: 1850ms;
+}
+html:has(.carregamento) .hero-entra-depois {
+  animation-delay: 1950ms !important;
+}
+@media (width < 64rem) {
+  html:has(.carregamento) .hero-azul {
+    --hero-texto: 2000ms;
+  }
+  html:has(.carregamento) .hero-foto-mobile {
+    animation-delay: 1.75s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carregamento {
+    display: none;
+  }
+  html:has(.carregamento) .hero-azul {
+    --hero-texto: 0ms;
+  }
+  html:has(.carregamento) .hero-entra-depois {
+    animation-delay: 100ms !important;
+  }
+  html:has(.carregamento) .hero-foto-mobile {
+    animation-delay: 0s;
+  }
+}
+
 /* Granulação avulsa (mesma do .fundo-argento), para camadas que ficam por cima de fotos */
 .granulacao-argento {
   background-image: var(--granulacao-argento);

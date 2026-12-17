@@ -138,8 +138,10 @@ export function AvaliacoesCarrossel({ items }: { items: Avaliacao[] }) {
         )}
       >
         {items.map((a, i) => (
-          <li key={a.nome} className="w-[66%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
-            {/* O papel "group" fica num div interno: no <li> ele quebraria a semântica da lista */}
+          <li key={a.nome} className="relative w-[66%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+            {/* O papel "group" fica num div interno: no <li> ele quebraria a semântica da lista.
+                O <li> é relative para conter os textos sr-only (absolute) dentro do carrossel;
+                sem isso eles escapam do overflow e alargam a página inteira no celular. */}
             <div role="group" aria-roledescription="avaliação" aria-label={`${i + 1} de ${items.length}`} className="h-full">
               <ReviewCard avaliacao={a} />
             </div>

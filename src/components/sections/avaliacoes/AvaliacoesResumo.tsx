@@ -17,8 +17,8 @@ export function AvaliacoesResumo() {
       </Reveal>
 
       <Reveal delay={0.08} className="lg:col-span-6 lg:flex lg:justify-end">
-        <div className="rounded-lg border border-[#DFE2E7] bg-white p-7 md:p-8 lg:w-full lg:max-w-[34rem]">
-          <div className="flex items-center gap-5">
+        <div className="rounded-lg border border-[#DFE2E7] bg-white p-5 sm:p-7 md:p-8 lg:w-full lg:max-w-[34rem]">
+          <div className="flex items-center gap-4 sm:gap-5">
             <GoogleG className="size-11 shrink-0" />
             <div className="flex items-end gap-4">
               <p className="text-[3.25rem] font-medium leading-none tracking-tight text-navy-900">
@@ -31,7 +31,7 @@ export function AvaliacoesResumo() {
               </div>
             </div>
           </div>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <ButtonLink
               href={googleLinks.ver}
               external
